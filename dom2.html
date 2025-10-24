@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Handling Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      background-color: antiquewhite;
+      color: black;
+      font-size: 16px;
+    }
+    input{
+        background-color: aliceblue;
+    }
+    p {
+      color: blue;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Event Handling Example</h2>
+
+  <form id="myForm">
+    <input type="text" id="myInput" placeholder="Type something..." required />
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="displayText"></p>
+  <button id="clickBtn">Click Me</button>
+
+  <script>
+    const input = document.getElementById("myInput");
+    const display = document.getElementById("displayText");
+    const form = document.getElementById("myForm");
+    const btn = document.getElementById("clickBtn");
+
+    // Show input value while typing
+    input.addEventListener("input", function() {
+      display.textContent = "You are typing: " + input.value;
+    });
+
+    // Handle form submit event
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); // stop page reload
+      alert("Form submitted with value: " + input.value);
+    });
+
+    // Add click event using addEventListener
+    btn.addEventListener("click", function() {
+      alert("Button clicked!");
+    });
+  </script>
+
+</body>
+</html>
